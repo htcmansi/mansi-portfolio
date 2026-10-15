@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mansi Raut's portfolio: Python development, web applications, SQL, data analysis and machine learning.">
+  <title>Mansi Raut | Data and Code Explorer</title>
+  <style>
+    :root {
+      --bg: #07120e;
+      --card: #0d1d17;
+      --card2: #14281f;
+      --text: #eff8f0;
+      --muted: #a3b8a8;
+      --gold: #d8ad58;
+      --green: #84c99c;
+      --border: #294334;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+    }
+    .brand { font-size: 19px; font-weight: bold; }
+    .brand span { color: var(--gold); }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a, .muted { color: var(--muted); }
+    nav a:hover, .link:hover { color: var(--gold); }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 35px;
+      align-items: center;
+      padding: 75px 0;
+    }
+    .tag {
+      display: inline-block;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 30px;
+      padding: 6px 13px;
+      color: var(--green);
+      font-size: 14px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin: 22px 0;
+    }
+    h1 span, h2 span { color: var(--gold); }
+    .intro { color: var(--muted); font-size: 18px; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 17px;
+      border-radius: 9px;
+      background: var(--gold);
+      color: #10170f;
+      font-weight: bold;
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .code-card {
+      background: linear-gradient(145deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      padding: 25px;
+      border-radius: 20px;
+      overflow-wrap: anywhere;
+    }
+    .code-card pre {
+      color: var(--green);
+      white-space: pre-wrap;
+      font-size: 15px;
+    }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      flex: 1;
+      min-width: 110px;
+    }
+    .stat strong { display: block; color: var(--gold); }
+    section { padding: 55px 0; }
+    .kicker {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    h2 { font-size: clamp(28px, 4vw, 40px); margin: 8px 0 20px; line-height: 1.2; }
+    .muted { max-width: 680px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 22px;
+      min-width: 0;
+    }
+    .card h3 { margin: 8px 0; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .symbol { font-size: 25px; color: var(--gold); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .chip {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+    .project { display: flex; flex-direction: column; }
+    .project .link { color: var(--gold); font-weight: bold; margin-top: auto; padding-top: 18px; }
+    .contact {
+      background: linear-gradient(120deg, var(--card), var(--card2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      padding: 25px 0;
+      font-size: 13px;
+      margin-top: 35px;
+    }
+    @media (max-width: 760px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .hero { grid-template-columns: 1fr; padding: 40px 0; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 38px 0; }
+      .contact { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="#home">MR <span>| Data and Code Explorer</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <span class="tag">Available for freelance projects</span>
+        <h1>Hi, I'm Mansi.<br>I build with <span>data & code.</span></h1>
+        <p class="intro">
+          I'm a Computer Science engineering graduate and Junior Python
+          Developer. I build practical web applications, work with data,
+          automate repetitive tasks, and explore machine learning.
+        </p>
+        <div class="buttons">
+          <a class="btn" href="#projects">Explore my projects ↓</a>
+          <a class="btn outline" href="mailto:mansiraut631@gmail.com?subject=Project%20Enquiry">Contact me ↗</a>
+        </div>
+      </div>
+      <div class="code-card">
+        <span class="kicker">A little about my work</span>
+        <pre>class Developer:
+    skills = [
+        "Python",
+        "SQL",
+        "Flask",
+        "Data Analysis"
+    ]
+
+    def solve_problem(self):
+        return "Learn, build, test"</pre>
+        <div class="stats">
+          <div class="stat"><strong>Python</strong><small>Development</small></div>
+          <div class="stat"><strong>SQL</strong><small>Data & databases</small></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="kicker">About me</div>
+        <h2>Curious mind. <span>Practical solutions.</span></h2>
+        <div class="card">
+          <p class="muted">
+            I'm a Computer Science engineering graduate from Pune, India.
+            My project experience includes Flask-based web applications,
+            web scraping, database integration, machine-learning experiments,
+            and data dashboards. I enjoy learning by building projects and
+            solving real problems. I'm looking for opportunities to contribute
+            to development and data-related work while growing my skills.
+          </p>
+          <div class="chips">
+            <span class="chip">Pune, India</span>
+            <span class="chip">Remote-friendly</span>
+            <span class="chip">Freelance projects</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="kicker">My toolkit</div>
+        <h2>Skills I work with</h2>
+        <p class="muted">My current technical skills and tools.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="symbol">Py</div>
+            <h3>Python development</h3>
+            <p>Python, OOP, DSA practice, scripting, automation, Requests and BeautifulSoup.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">DB</div>
+            <h3>Databases & SQL</h3>
+            <p>SQL, MySQL, SQLite, PostgreSQL fundamentals, queries and joins.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">&lt;/&gt;</div>
+            <h3>Web development</h3>
+            <p>HTML, CSS, JavaScript, Flask, Django fundamentals and responsive layouts.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">Df</div>
+            <h3>Data analysis</h3>
+            <p>Pandas, NumPy, Matplotlib, data cleaning and exploratory analysis.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">ML</div>
+            <h3>Machine learning</h3>
+            <p>scikit-learn, classification, OpenCV and image-based projects.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">BI</div>
+            <h3>Reporting & tools</h3>
+            <p>Power BI, basic DAX, Git, GitHub, VS Code, testing and debugging.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="kicker">Selected work</div>
+        <h2>Projects I've worked on</h2>
+        <p class="muted">Explore some of my academic and personal projects.</p>
+        <div class="grid">
+          <article class="card project">
+            <div class="symbol">↔</div>
+            <h3>Food Delivery Website Comparator</h3>
+            <p>A Flask web application project designed to compare food delivery listings and prices from Swiggy and Zomato, using scraping and database integration.</p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">Flask</span>
+              <span class="chip">BeautifulSoup</span><span class="chip">SQLite</span>
+            </div>
+            <a class="link" href="https://github.com/htcmansi/Food_Delivery_Website_Comparator_Using_Web_Scrapping" target="_blank" rel="noopener noreferrer">View source code ↗</a>
+          </article>
+          <article class="card project">
+            <div class="symbol">◈</div>
+            <h3>Sports-Person Classifier</h3>
+            <p>An image-classification project using computer vision and machine-learning models to identify selected sports personalities.</p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">OpenCV</span>
+              <span class="chip">scikit-learn</span><span class="chip">SVM</span>
+            </div>
+            <a class="link" href="https://github.com/htcmansi" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+          </article>
+          <article class="card project">
+            <div class="symbol">✳</div>
+            <h3>Pharande Foods Website Demo</h3>
+            <p>A product website demo concept for natural and handmade amla products, planned with a dark green, gold and cream design.</p>
+            <div class="chips">
+              <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+            </div>
+            <span class="link">Website concept</span>
+          </article>
+          <article class="card project">
+            <div class="symbol">▥</div>
+            <h3>My PC Performance Dashboard</h3>
+            <p>A system-monitoring project connecting PC usage data collected with psutil to MySQL, with Power BI visuals and basic DAX metrics.</p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">psutil</span>
+              <span class="chip">MySQL</span><span class="chip">Power BI</span>
+            </div>
+            <a class="link" href="https://github.com/htcmansi" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗</a>
+          </article>
+          <article class="card project">
+            <div class="symbol">{ }</div>
+            <h3>Other Python & Flask Projects</h3>
+            <p>Additional work includes a voter-list PDF-to-Excel utility, a heart-disease ML Flask application, and other programming experiments.</p>
+            <div class="chips">
+              <span class="chip">Python</span><span class="chip">Flask</span>
+              <span class="chip">Pandas</span><span class="chip">SQL</span>
+            </div>
+            <a class="link" href="https://github.com/htcmansi" target="_blank" rel="noopener noreferrer">Browse repositories ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="kicker">How I can help</div>
+        <h2>Services & small tasks</h2>
+        <div class="grid">
+          <article class="card">
+            <div class="symbol">⌘</div>
+            <h3>Website updates</h3>
+            <p>Small website changes, responsive layout fixes, form checks and basic bug fixing.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">{ }</div>
+            <h3>Python automation</h3>
+            <p>Simple scripts, file processing, data extraction and repetitive-task automation.</p>
+          </article>
+          <article class="card">
+            <div class="symbol">▤</div>
+            <h3>Data & SQL support</h3>
+            <p>CSV/Excel cleaning, basic analysis, SQL queries and introductory Power BI reporting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div class="kicker">Get in touch</div>
+        <h2>Have a task in mind?</h2>
+        <p class="muted">
+          Need help with a small website, Python, SQL, or data task?
+          Send me a message with the requirements and expected timeline.
+          We can discuss the scope, price and deliverables before starting.
+        </p>
+        <div class="buttons">
+          <a class="btn" href="mailto:mansiraut631@gmail.com?subject=Freelance%20Project%20Enquiry">Email me ↗</a>
+          <a class="btn outline" href="https://www.linkedin.com/in/mansi-raut-12b97a21/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn outline" href="https://github.com/htcmansi" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn outline" href="https://wa.me/918275439810" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> Mansi Raut · Data and Code Explorer
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
